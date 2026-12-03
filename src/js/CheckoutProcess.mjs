@@ -72,7 +72,12 @@ export default class CheckoutProcess {
     json.tax = this.tax.toFixed(2);
     json.shipping = this.shipping;
 
-    const services = new ExternalServices();
-    return await services.checkout(json);
+    try {
+      const services = new ExternalServices();
+      return await services.checkout(json);
+    } catch (err) {
+      console.log(err);
+      return null;
+    }
   }
 }
