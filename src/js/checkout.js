@@ -17,6 +17,10 @@ document
     myForm.reportValidity();
     if (isValid) {
       const result = await myCheckout.checkout(myForm);
+      if (result) {
+        localStorage.removeItem("so-cart");
+        window.location.href = "/checkout/success.html";
+      }
       console.log(result);
     }
   });
